@@ -46,3 +46,10 @@
   border-radius: 12px;
   font-size: 0.9rem;
 }
+
+
+.columnDragOver {
+  background: #e8f4fd;
+  border: 2px dashed #667eea;
+  transition: all 0.2s ease;
+}

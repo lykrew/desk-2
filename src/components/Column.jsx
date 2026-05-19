@@ -1,4 +1,5 @@
 import React from 'react'
+import { useDroppable } from '@dnd-kit/core'
 import TaskCard from './TaskCard'
 import styles from './Column.module.css'
 
@@ -13,9 +14,16 @@ function Column({
 }) {
   const nextColumn = getNextColumn(column.id)
   const prevColumn = getPrevColumn(column.id)
+  
+  const { setNodeRef, isOver } = useDroppable({
+    id: column.id,
+  })
 
   return (
-    <div className={styles.column}>
+    <div 
+      ref={setNodeRef}
+      className={`${styles.column} ${isOver ? styles.columnDragOver : ''}`}
+    >
       <div className={styles.columnHeader}>
         <h2>{column.title}</h2>
         <span className={styles.taskCount}>{tasks.length}</span>

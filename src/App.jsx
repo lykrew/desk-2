@@ -4,16 +4,16 @@ import AddTaskForm from './components/AddTaskForm'
 import styles from './App.module.css'
 
 const INITIAL_COLUMNS = [
-  { id: 'backlog', title: 'Backlog (Новые задачи)', order: 0 },
-  { id: 'ready', title: 'Ready (Готовы к выполнению)', order: 1 },
-  { id: 'inProgress', title: 'In Progress (В работе)', order: 2 },
-  { id: 'finished', title: 'Finished (Завершены)', order: 3 }
+  { id: 'backlog', title: 'Backlog', order: 0 },
+  { id: 'ready', title: 'Ready', order: 1 },
+  { id: 'inProgress', title: 'In Progress', order: 2 },
+  { id: 'finished', title: 'Finished', order: 3 }
 ]
 
 const INITIAL_TASKS = {
   backlog: [
-    { id: '1', title: 'Изучить React', description: 'Прочитать документацию и сделать проект' },
-    { id: '2', title: 'Настроить проект', description: 'Создать Vite проект' }
+    { id: '1', title: 'Learn React', description: 'Read documentation and build a project' },
+    { id: '2', title: 'Setup project', description: 'Create Vite project' }
   ],
   ready: [],
   inProgress: [],
@@ -42,6 +42,15 @@ function App() {
       ...prev,
       backlog: [newTask, ...prev.backlog]
     }))
+  }
+
+  const clearAllTasks = () => {
+    setTasks({
+      backlog: [],
+      ready: [],
+      inProgress: [],
+      finished: []
+    })
   }
 
   const moveTask = (taskId, fromColumn, toColumn) => {
@@ -88,7 +97,7 @@ function App() {
   return (
     <div className={styles.app}>
       <header className={styles.header}>
-        <h1> Канбан Доска задач</h1>
+        <h1> Kanban Task Board</h1>
         <div className={styles.searchContainer}>
           <input
             type="text"
@@ -101,7 +110,10 @@ function App() {
       </header>
 
       <div className={styles.sidebar}>
-        <AddTaskForm onAdd={addTask} />
+        <AddTaskForm 
+          onAdd={addTask} 
+          onClearAllTasks={clearAllTasks}
+        />
       </div>
 
       <Board

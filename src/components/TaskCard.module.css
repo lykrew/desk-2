@@ -4,15 +4,22 @@
   padding: 1rem;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   transition: transform 0.2s, box-shadow 0.2s;
+  cursor: grab;
+  user-select: none; /* Предотвращает выделение текста при перетаскивании */
 }
 
-.taskCard:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+.taskCard:active {
+  cursor: grabbing;
+}
+
+.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
 }
 
 .taskContent {
   margin-bottom: 0.75rem;
+  cursor: default; /* Обычный курсор для содержимого */
 }
 
 .taskTitle {
@@ -52,6 +59,7 @@
   display: flex;
   gap: 0.5rem;
   justify-content: flex-end;
+  cursor: default;
 }
 
 .moveButton {
@@ -64,12 +72,12 @@
 }
 
 .prevButton {
-  background: #000000;
+  background: #6c5ce7;
   color: white;
 }
 
 .prevButton:hover {
-  background: #6b757c;
+  background: #5b4bc4;
 }
 
 .nextButton {

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useDraggable } from '@dnd-kit/core'
 import styles from './TaskCard.module.css'
 
 function TaskCard({ 
@@ -15,7 +16,21 @@ function TaskCard({
   const [isEditing, setIsEditing] = useState(false)
   const [editTitle, setEditTitle] = useState(task.title)
 
-  const handleDoubleClick = () => {
+  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
+    id: task.id,
+    data: {
+      task,
+      columnId
+    }
+  })
+
+  const style = transform ? {
+    transform: `translate3d(${transform.x}px, ${transform.y}px, 0)`,
+    opacity: isDragging ? 0.5 : 1,
+  } : {}
+
+  const handleDoubleClick = (e) => {
+    e.stopPropagation()
     setIsEditing(true)
   }
 
@@ -36,8 +51,36 @@ function TaskCard({
     }
   }
 
+  const handleMovePrev = (e) => {
+    e.stopPropagation()
+    e.preventDefault()
+    if (canMovePrev) {
+      onMoveTask(task.id, columnId, prevColumn)
+    }
+  }
+
+  const handleMoveNext = (e) => {
+    e.stopPropagation()
+    e.preventDefault()
+    if (canMoveNext) {
+      onMoveTask(task.id, columnId, nextColumn)
+    }
+  }
+
+  const handleDelete = (e) => {
+    e.stopPropagation()
+    e.preventDefault()
+    onDeleteTask(task.id, columnId)
+  }
+
   return (
-    <div className={styles.taskCard}>
+    <div 
+      ref={setNodeRef}
+      style={style}
+      {...attributes}
+      {...listeners}
+      className={`${styles.taskCard} ${isDragging ? styles.dragging : ''}`}
+    >
       <div className={styles.taskContent}>
         {isEditing ? (
           <input
@@ -48,6 +91,7 @@ function TaskCard({
             onKeyDown={handleKeyDown}
             className={styles.editInput}
             autoFocus
+            onClick={(e) => e.stopPropagation()}
           />
         ) : (
           <h3 onDoubleClick={handleDoubleClick} className={styles.taskTitle}>
@@ -60,26 +104,26 @@ function TaskCard({
       <div className={styles.taskActions}>
         {canMovePrev && (
           <button
-            onClick={() => onMoveTask(task.id, columnId, prevColumn)}
+            onClick={handleMovePrev}
             className={`${styles.moveButton} ${styles.prevButton}`}
-            title="Переместить назад"
+            title="Move back"
           >
             ← Назад
           </button>
         )}
         {canMoveNext && (
           <button
-            onClick={() => onMoveTask(task.id, columnId, nextColumn)}
+            onClick={handleMoveNext}
             className={`${styles.moveButton} ${styles.nextButton}`}
-            title="Переместить вперед"
+            title="Move forward"
           >
             Вперед →
           </button>
         )}
         <button
-          onClick={() => onDeleteTask(task.id, columnId)}
+          onClick={handleDelete}
           className={styles.deleteButton}
-          title="Удалить задачу"
+          title="Delete task"
         >
           X
         </button>
